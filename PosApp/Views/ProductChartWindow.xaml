@@ -1,0 +1,44 @@
+<Window x:Class="PosApp.Views.ProductChartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Product Quantity Chart"
+        WindowStartupLocation="CenterScreen"
+        Width="900" Height="600"
+        Closing="Window_Closing">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Controls -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="Show:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="TopProductsComboBox"
+                      Width="120"
+                      SelectionChanged="TopProductsComboBox_SelectionChanged">
+                <ComboBoxItem Content="All Products" IsSelected="True"/>
+                <ComboBoxItem Content="Top 5"/>
+                <ComboBoxItem Content="Top 10"/>
+            </ComboBox>
+            <TextBlock Text="View:" VerticalAlignment="Center" Margin="12,0,8,0"/>
+            <ComboBox x:Name="ViewTypeComboBox"
+                      Width="120"
+                      SelectionChanged="ViewTypeComboBox_SelectionChanged">
+                <ComboBoxItem Content="Quantity" IsSelected="True"/>
+                <ComboBoxItem Content="Revenue (₱)"/>
+            </ComboBox>
+            <Button Content="Refresh" 
+                    Width="80" 
+                    Margin="12,0,0,0"
+                    Click="RefreshButton_Click"/>
+        </StackPanel>
+
+        <!-- Chart Canvas -->
+        <Border Grid.Row="1" BorderBrush="#DDD" BorderThickness="1">
+            <Canvas x:Name="ChartCanvas" Background="White"/>
+        </Border>
+    </Grid>
+</Window>
+
+

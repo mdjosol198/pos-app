@@ -1,0 +1,74 @@
+<UserControl x:Class="PosApp.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="View:" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <ComboBox x:Name="RangeComboBox"
+                      Width="120"
+                      SelectionChanged="RangeComboBox_SelectionChanged">
+                <ComboBoxItem Content="Day" IsSelected="True"/>
+                <ComboBoxItem Content="Week"/>
+                <ComboBoxItem Content="Month"/>
+            </ComboBox>
+            <TextBlock Text="From:" VerticalAlignment="Center" Margin="12,0,4,0"/>
+            <DatePicker x:Name="FromDatePicker" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+            <TextBlock Text="To:" VerticalAlignment="Center" Margin="12,0,4,0"/>
+            <DatePicker x:Name="ToDatePicker" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+
+            <Button Content="Refresh"
+                    Width="80"
+                    Margin="12,0,0,0"
+                    Click="RefreshButton_Click"/>
+            <Button Content="Export Excel"
+                    Width="100"
+                    Margin="4,0,0,0"
+                    Click="ExportButton_Click"/>
+            <Button Content="Export Products by Date"
+                    Width="160"
+                    Margin="4,0,0,0"
+                    Click="ExportProductsByDateButton_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="0,0,0,8" BorderBrush="#DDD" BorderThickness="1">
+            <Canvas x:Name="ChartCanvas" Background="White"/>
+        </Border>
+
+        <Border Grid.Row="2" Margin="0,0,0,8" BorderBrush="#DDD" BorderThickness="1" Background="White">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Product Quantity Chart" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,8"
+                           HorizontalAlignment="Center"/>
+                <Button Content="Open Product Chart" 
+                        Width="150" 
+                        Height="35"
+                        FontSize="12"
+                        Click="OpenProductChartButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="SalesDataGrid"
+                  Grid.Row="3"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="0,0,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Time" Binding="{Binding Date}" Width="160"/>
+                <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal, StringFormat='₱{0:N2}'}" Width="100"/>
+                <DataGridTextColumn Header="Tax" Binding="{Binding Tax, StringFormat='₱{0:N2}'}" Width="100"/>
+                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='₱{0:N2}'}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

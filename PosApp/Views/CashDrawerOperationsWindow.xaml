@@ -1,0 +1,128 @@
+<Window x:Class="PosApp.Views.CashDrawerOperationsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cash Drawer Operations"
+        Width="500"
+        Height="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Current Balance Section -->
+        <Border Grid.Row="0" 
+                Background="#E3F2FD" 
+                BorderBrush="#2196F3" 
+                BorderThickness="2" 
+                CornerRadius="8" 
+                Padding="16" 
+                Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Current Cash Drawer Balance" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,8"/>
+                <TextBlock x:Name="BalanceTextBlock" 
+                           Text="₱0.00" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           Foreground="#1976D2"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Deposit Section -->
+        <Border Grid.Row="1" 
+                Background="#E8F5E9" 
+                BorderBrush="#4CAF50" 
+                BorderThickness="2" 
+                CornerRadius="8" 
+                Padding="16" 
+                Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Deposit Cash" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,8"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Amount:" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,8,0"/>
+                    <TextBox x:Name="DepositAmountTextBox" 
+                             Grid.Column="1" 
+                             VerticalContentAlignment="Center"
+                             KeyDown="DepositAmountTextBox_KeyDown"/>
+                    <Button Content="Deposit" 
+                            Grid.Column="2" 
+                            Width="100" 
+                            HorizontalAlignment="Left"
+                            Margin="8,0,0,0"
+                            Click="DepositButton_Click"/>
+                </Grid>
+                <TextBox x:Name="DepositNotesTextBox" 
+                         Margin="0,8,0,0" 
+                         Height="60" 
+                         TextWrapping="Wrap" 
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Text="Notes (optional)"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Withdrawal Section -->
+        <Border Grid.Row="2" 
+                Background="#FFF3E0" 
+                BorderBrush="#FF9800" 
+                BorderThickness="2" 
+                CornerRadius="8" 
+                Padding="16">
+            <StackPanel>
+                <TextBlock Text="Withdraw Cash" 
+                           FontSize="14" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,8"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Amount:" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,8,0"/>
+                    <TextBox x:Name="WithdrawAmountTextBox" 
+                             Grid.Column="1" 
+                             VerticalContentAlignment="Center"
+                             KeyDown="WithdrawAmountTextBox_KeyDown"/>
+                    <Button Content="Withdraw All" 
+                            Grid.Column="2" 
+                            Width="100" 
+                            Margin="8,0,8,0"
+                            Click="WithdrawAllButton_Click"/>
+                    <Button Content="Withdraw" 
+                            Grid.Column="3" 
+                            Width="100" 
+                            HorizontalAlignment="Left"
+                            Click="WithdrawButton_Click"/>
+                </Grid>
+                <TextBox x:Name="WithdrawNotesTextBox" 
+                         Margin="0,8,0,0" 
+                         Height="60" 
+                         TextWrapping="Wrap" 
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Text="Notes (optional)"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
+
